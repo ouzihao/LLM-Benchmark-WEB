@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+openai
+numpy
+rich
+colorama
+python-multipart
+psutil
+

@@ -1,0 +1,242 @@
+:root {
+  --retro-bg-dark: #008080;
+  --retro-bg-light: #c0c0c0;
+  --retro-bg-window: #c0c0c0;
+  --retro-border-light: #ffffff;
+  --retro-border-dark: #808080;
+  --retro-border-shadow: #404040;
+  --retro-title-bar: #000080;
+  --retro-text-primary: #000000;
+  --retro-text-light: #ffffff;
+  --retro-accent: #000080;
+  --retro-success: #00aa00;
+  --retro-warning: #ffaa00;
+  --retro-error: #aa0000;
+  --retro-terminal-bg: #000000;
+  --retro-terminal-text: #00ff00;
+  --font-pixel: 'VT323', 'Courier New', monospace;
+  --font-body: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background: var(--retro-bg-dark);
+  color: var(--retro-text-primary);
+}
+
+.retro-window {
+  background: var(--retro-bg-window);
+  border: 2px solid;
+  border-color: var(--retro-border-light) var(--retro-border-shadow) var(--retro-border-shadow) var(--retro-border-light);
+}
+
+.retro-card {
+  background: var(--retro-bg-window);
+  border: 2px solid;
+  border-color: var(--retro-border-light) var(--retro-border-shadow) var(--retro-border-shadow) var(--retro-border-light);
+  margin-bottom: 16px;
+}
+
+.retro-card-header {
+  background: linear-gradient(90deg, var(--retro-title-bar) 0%, #1084d0 100%);
+  color: var(--retro-text-light);
+  padding: 6px 12px;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.retro-card-body { padding: 16px; }
+
+.retro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+
+.retro-table th, .retro-table td {
+  border: 1px solid var(--retro-border-dark);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.retro-table th {
+  background: var(--retro-bg-light);
+  font-weight: bold;
+  border-bottom: 2px solid var(--retro-border-dark);
+}
+
+.retro-table tr:nth-child(even) { background: #e0e0e0; }
+.retro-table tr:hover { background: #d0d0d0; }
+
+.arco-btn { border-radius: 0 !important; }
+.arco-input-wrapper, .arco-select-view, .arco-textarea-wrapper { border-radius: 0 !important; }
+.arco-card { border-radius: 0 !important; }
+.arco-table { border-radius: 0 !important; }
+.arco-progress-line-bar { border-radius: 0 !important; }
+
+.cursor-blink::after {
+  content: '█';
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* ============== 移动端响应式样式 ============== */
+@media screen and (max-width: 768px) {
+  /* 隐藏卡片头部和表格单元格内的图标 */
+  .retro-card-header .arco-icon,
+  .arco-table-cell .arco-icon,
+  .arco-descriptions-item-value .arco-icon,
+  .resource-label .arco-icon {
+    display: none !important;
+  }
+  
+  /* 保留页面标题图标但缩小 */
+  .page-title .title-icon {
+    font-size: 20px !important;
+  }
+  
+  /* 保留按钮内的图标 */
+  .arco-btn .arco-icon {
+    display: inline-block !important;
+  }
+  
+  /* 保留状态标签内的图标 */
+  .arco-tag .arco-icon {
+    display: inline-block !important;
+  }
+  
+  /* 调整卡片头部间距 */
+  .retro-card-header {
+    padding: 4px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  
+  /* 调整卡片内容间距 */
+  .retro-card-body {
+    padding: 8px;
+  }
+  
+  /* 调整页面内边距 */
+  .dashboard-page,
+  .benchmark-page,
+  .history-page,
+  .result-page,
+  .system-page {
+    padding: 12px !important;
+  }
+  
+  /* 调整页面标题 */
+  .page-title h1 {
+    font-size: 18px !important;
+  }
+  
+  /* 统计卡片网格改为单列 */
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  
+  /* 指标卡片网格改为两列 */
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  
+  /* 系统信息网格改为单列 */
+  .info-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+  
+  /* 缩小统计数字 */
+  .stat-card .stat-value {
+    font-size: 32px !important;
+  }
+  
+  /* 缩小指标数字 */
+  .metric-value {
+    font-size: 24px !important;
+  }
+  
+  .metric-card .retro-card-body {
+    padding: 12px !important;
+  }
+  
+  /* 表格字体缩小 */
+  .arco-table {
+    font-size: 12px !important;
+  }
+  
+  .arco-table-cell {
+    padding: 4px 6px !important;
+  }
+  
+  /* 隐藏表格中的部分列 */
+  .arco-table-th:nth-child(3),
+  .arco-table-td:nth-child(3) {
+    display: none !important;
+  }
+  
+  /* 资源项间距调整 */
+  .resource-item {
+    padding: 8px 0 !important;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  
+  .resource-value {
+    font-size: 14px !important;
+  }
+  
+  /* 表单调整 */
+  .form-container {
+    max-width: 100% !important;
+  }
+  
+  .arco-form-item {
+    margin-bottom: 12px !important;
+  }
+  
+  /* 描述列表调整 */
+  .arco-descriptions {
+    font-size: 12px !important;
+  }
+}
+
+/* 更小屏幕的额外调整 */
+@media screen and (max-width: 480px) {
+  /* 指标卡片也改为单列 */
+  .metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  /* 页面标题图标也隐藏 */
+  .page-title .title-icon {
+    display: none !important;
+  }
+  
+  .page-title h1 {
+    font-size: 16px !important;
+  }
+  
+  /* 隐藏更多表格列 */
+  .arco-table-th:nth-child(4),
+  .arco-table-td:nth-child(4),
+  .arco-table-th:nth-child(5),
+  .arco-table-td:nth-child(5) {
+    display: none !important;
+  }
+}
