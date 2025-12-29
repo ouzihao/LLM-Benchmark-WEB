@@ -127,7 +127,7 @@ const store = useBenchmarkStore()
 onMounted(() => store.fetchTasks())
 
 function getStatusColor(status: string) {
-  const colors: Record<string, string> = { 
+  const colors: Record<string, string> = {  // Record是TS中的一个类型，表示一个键值对的集合
     pending: 'gray', 
     running: 'blue', 
     completed: 'green', 

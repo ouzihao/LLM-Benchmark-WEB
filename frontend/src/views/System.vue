@@ -97,6 +97,8 @@ import {
 const store = useSystemStore()
 
 onMounted(() => store.fetchSystemInfo())
+
+
 </script>
 
 <style scoped>

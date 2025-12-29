@@ -88,22 +88,28 @@ export const useBenchmarkStore = defineStore('benchmark', () => {
     }
   }
 
-  let pollInterval: number | null = null
+  let pollTimer: ReturnType<typeof setInterval> | null = null
 
-  function startPolling(taskId: string, interval = 2000) {
+  function startPolling(taskId: string, interval = 3000) {
     stopPolling()
-    pollInterval = window.setInterval(async () => {
+    // pollInterval = window.setInterval(async () => {
+    //   await fetchTask(taskId)
+    //   if (currentTask.value && ['completed', 'failed', 'cancelled'].includes(currentTask.value.status)) {
+    //     stopPolling()
+    //   }
+    // }, interval)
+    pollTimer = setInterval(async () => {
       await fetchTask(taskId)
-      if (currentTask.value && ['completed', 'failed', 'cancelled'].includes(currentTask.value.status)) {
+      if (currentTask.value && currentTask.value.status in ['completed', 'failed', 'cancelled']) {
         stopPolling()
       }
     }, interval)
   }
 
   function stopPolling() {
-    if (pollInterval) {
-      clearInterval(pollInterval)
-      pollInterval = null
+    if (pollTimer) {
+      clearInterval(pollTimer)
+      pollTimer = null
     }
   }
 
