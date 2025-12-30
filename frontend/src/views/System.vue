@@ -53,7 +53,7 @@
               <div class="resource-item">
                 <span class="resource-label"><icon-storage /> 内存使用</span>
                 <a-progress 
-                  :percent="(store.systemInfo.memory_percent / 100).toFixed(3)" 
+                  :percent="Number((store.systemInfo.memory_percent / 100).toFixed(3))"
                   :show-text="true" 
                   :status="store.systemInfo.memory_percent > 80 ? 'danger' : 'normal'" 
                 />
@@ -115,7 +115,7 @@ onMounted(() => store.fetchSystemInfo())
 
 .page-title h1 {
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: 'Courier New', Courier, monospace;
   font-size: 24px;
   flex: 1;
 }
@@ -151,7 +151,7 @@ onMounted(() => store.fetchSystemInfo())
 }
 
 .resource-value {
-  font-family: var(--font-pixel);
+  font-family: 'Courier New', Courier, monospace;
   font-size: 18px;
   color: #000080;
 }
