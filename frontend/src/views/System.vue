@@ -53,7 +53,7 @@
               <div class="resource-item">
                 <span class="resource-label"><icon-storage /> 内存使用</span>
                 <a-progress 
-                  :percent="store.systemInfo.memory_percent / 100" 
+                  :percent="(store.systemInfo.memory_percent / 100).toFixed(3)" 
                   :show-text="true" 
                   :status="store.systemInfo.memory_percent > 80 ? 'danger' : 'normal'" 
                 />
